@@ -1,0 +1,38 @@
+<div class="page-header">
+  <div><h2 class="fw-700">Notifications</h2><p class="text-muted text-sm mt-4">Alerts and updates for your account</p></div>
+</div>
+
+<div *ngIf="loading" class="loading-center"><div class="spinner spinner-dark"></div></div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div *ngIf="!loading && !error">
+  <div *ngIf="notifications.length === 0" class="card">
+    <div class="card-body"><div class="empty-state"><p>No notifications yet.</p></div></div>
+  </div>
+
+  <div class="notification-list">
+    <div class="notification-item card mb-16" *ngFor="let n of notifications" [class.unread]="n.status === 'UNREAD'">
+      <div class="card-body">
+        <div class="notif-icon" [ngClass]="getCategoryClass(n.category)">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+        </div>
+        <div class="notif-content">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="fw-600" style="font-size:14px;">{{ n.title || '(No title)' }}</span>
+            <span class="badge" [ngClass]="getCategoryBadge(n.category)">{{ n.category }}</span>
+            <span class="badge" [ngClass]="n.status === 'UNREAD' ? 'badge-primary' : 'badge-default'">{{ n.status }}</span>
+            <span class="badge badge-default">{{ n.deliveryChannel }}</span>
+          </div>
+          <p class="notif-message">{{ n.message }}</p>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;">
+            <span class="text-muted text-sm">Created: {{ n.createdDate | date:'medium' }}</span>
+            <span class="text-muted text-sm" *ngIf="n.readAt">Read: {{ n.readAt | date:'medium' }}</span>
+            <span class="text-muted text-sm" *ngIf="n.entityId">Entity ID: {{ n.entityId }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

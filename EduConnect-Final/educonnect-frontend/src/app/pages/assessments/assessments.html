@@ -1,0 +1,140 @@
+<div class="page-header">
+  <div><h2 class="fw-700">Assessments</h2><p class="text-muted text-sm mt-4">Assignments, exams and quizzes</p></div>
+  <button class="btn btn-primary" (click)="openModal()" *ngIf="canCreate()">+ Create Assessment</button>
+</div>
+
+<!-- Assessments Table -->
+<div class="card">
+  <div class="card-header">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        <input type="text" placeholder="Search assessments..." [(ngModel)]="search" (input)="onSearch()" />
+      </div>
+    </div>
+    <span class="text-muted text-sm">{{ filtered.length }} items</span>
+  </div>
+
+  <div *ngIf="loading" class="loading-center"><div class="spinner spinner-dark"></div></div>
+  <div *ngIf="error" class="alert alert-danger" style="margin:16px">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Title</th><th>Type</th><th>Course ID</th><th>Due Date</th>
+          <th>Total Marks</th><th>Passing</th><th>Created By</th><th>Status</th><th>Created</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of filtered; let i = index">
+          <td class="text-muted">{{ i+1 }}</td>
+          <td class="fw-600">{{ a.title }}</td>
+          <td><span class="badge" [ngClass]="getTypeClass(a.type)">{{ a.type }}</span></td>
+          <td>{{ a.courseId }}</td>
+          <td class="text-muted">{{ a.dueDate | date:'mediumDate' }}</td>
+          <td>{{ a.totalMarks || '—' }}</td>
+          <td>{{ a.passingMarks || '—' }}</td>
+          <td class="text-muted">{{ a.createdBy || '—' }}</td>
+          <td><span class="badge" [ngClass]="getStatusClass(a.status)">{{ a.status }}</span></td>
+          <td class="text-muted">{{ a.createdAt | date:'mediumDate' }}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" (click)="loadSubmissions(a)">Submissions</button>
+          </td>
+        </tr>
+        <tr *ngIf="filtered.length === 0"><td colspan="11"><div class="empty-state"><p>No assessments found.</p></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Submissions Sub-Table -->
+<div class="card mt-16" *ngIf="selectedAssessment">
+  <div class="card-header">
+    <span class="card-title">Submissions — {{ selectedAssessment.title }}</span>
+    <button class="btn-icon" (click)="selectedAssessment = null">✕</button>
+  </div>
+  <div *ngIf="subsLoading" class="loading-center"><div class="spinner spinner-dark"></div></div>
+  <div *ngIf="!subsLoading" class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Student ID</th><th>Marks Obtained</th><th>Graded By</th><th>Status</th><th>Submitted</th><th>Remarks</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of submissions; let i = index">
+          <td class="text-muted">{{ i+1 }}</td>
+          <td class="fw-600">{{ s.studentId }}</td>
+          <td>{{ s.marksObtained ?? '—' }}</td>
+          <td class="text-muted">{{ s.gradedBy || '—' }}</td>
+          <td><span class="badge" [ngClass]="getSubmissionStatusClass(s.status)">{{ s.status }}</span></td>
+          <td class="text-muted">{{ s.submittedDate | date:'mediumDate' }}</td>
+          <td class="text-muted">{{ s.remarks || '—' }}</td>
+        </tr>
+        <tr *ngIf="submissions.length === 0"><td colspan="7"><div class="empty-state"><p>No submissions yet.</p></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Progress Table -->
+<div class="card mt-16">
+  <div class="card-header">
+    <span class="card-title">Student Progress</span>
+    <button class="btn btn-secondary btn-sm" (click)="loadProgress()">Refresh</button>
+  </div>
+  <div *ngIf="progressLoading" class="loading-center"><div class="spinner spinner-dark"></div></div>
+  <div *ngIf="!progressLoading" class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Student ID</th><th>Course ID</th><th>Completion %</th><th>Total</th><th>Passed</th><th>Failed</th><th>Avg Score</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of progress; let i = index">
+          <td class="text-muted">{{ i+1 }}</td>
+          <td class="fw-600">{{ p.studentId }}</td>
+          <td>{{ p.courseId }}</td>
+          <td>{{ p.completionPercentage != null ? (p.completionPercentage | number:'1.0-1') + '%' : '—' }}</td>
+          <td>{{ p.totalAssessments ?? '—' }}</td>
+          <td>{{ p.assessmentsPassed ?? '—' }}</td>
+          <td>{{ p.assessmentsFailed ?? '—' }}</td>
+          <td>{{ p.averageScore != null ? (p.averageScore | number:'1.0-1') : '—' }}</td>
+          <td><span class="badge" [ngClass]="getProgressStatusClass(p.status)">{{ p.status }}</span></td>
+        </tr>
+        <tr *ngIf="progress.length === 0"><td colspan="9"><div class="empty-state"><p>No progress records found.</p></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Create Assessment Modal -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header"><h3>Create Assessment</h3><button class="btn-icon" (click)="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div *ngIf="modalError" class="alert alert-danger">{{ modalError }}</div>
+      <div class="form-row">
+        <div class="form-group"><label>Course ID *</label><input class="form-control" type="number" [(ngModel)]="form.courseId" /></div>
+        <div class="form-group"><label>Type</label>
+          <select class="form-control" [(ngModel)]="form.type">
+            <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Title *</label><input class="form-control" [(ngModel)]="form.title" placeholder="Assessment title" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Due Date</label><input class="form-control" type="date" [(ngModel)]="form.dueDate" /></div>
+        <div class="form-group"><label>Total Marks</label><input class="form-control" type="number" [(ngModel)]="form.totalMarks" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Passing Marks</label><input class="form-control" type="number" [(ngModel)]="form.passingMarks" /></div>
+      </div>
+      <div class="form-group"><label>Description</label><input class="form-control" [(ngModel)]="form.description" placeholder="Brief description" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+      <button class="btn btn-primary" (click)="save()" [disabled]="saving">
+        <span *ngIf="saving" class="spinner"></span>{{ saving ? 'Saving...' : 'Create' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,131 @@
+<div class="page-header">
+  <div>
+    <h2 class="fw-700">User Management</h2>
+    <p class="text-muted text-sm mt-4">All registered users — {{ users.length }} total</p>
+  </div>
+</div>
+
+<!-- Role Filter Tabs -->
+<div class="role-tabs card mb-16" *ngIf="!loading && !error">
+  <button
+    *ngFor="let r of roles"
+    class="role-tab"
+    [class.active]="roleFilter === r"
+    (click)="onRoleFilter(r)">
+    {{ r === 'ALL' ? 'All Users' : r.replace('_', ' ') }}
+    <span class="tab-count">{{ countByRole(r) }}</span>
+  </button>
+</div>
+
+<!-- Users Table -->
+<div class="card">
+  <div class="card-header">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+        </svg>
+        <input type="text" placeholder="Search by name, email, role or phone..." [(ngModel)]="search" (input)="onSearch()" />
+      </div>
+      <select class="form-control" style="width:140px;" [(ngModel)]="statusFilter" (change)="onStatusFilter(statusFilter)">
+        <option *ngFor="let s of statuses" [value]="s">{{ s === 'ALL' ? 'All Statuses' : s }}</option>
+      </select>
+    </div>
+    <span class="text-muted text-sm">{{ filtered.length }} users</span>
+  </div>
+
+  <div *ngIf="loading" class="loading-center"><div class="spinner spinner-dark"></div></div>
+
+  <div *ngIf="error" style="margin:16px">
+    <div class="alert alert-danger">
+      <div>{{ error }}</div>
+      <div *ngIf="errorDetail" class="text-sm mt-4" style="opacity:0.8">{{ errorDetail }}</div>
+    </div>
+    <button class="btn btn-primary btn-sm mt-8" (click)="load()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>User</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Registered</th>
+          <th>Updated</th>
+          <th>Audit Logs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of filtered; let i = index" [class.current-user-row]="isCurrentUser(u)">
+          <td class="text-muted">{{ i + 1 }}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="user-avatar-circle" [class.current-avatar]="isCurrentUser(u)">
+                {{ u.name?.charAt(0)?.toUpperCase() }}
+              </div>
+              <div>
+                <div class="fw-600">{{ u.name }}</div>
+                <div *ngIf="isCurrentUser(u)" class="you-badge">● You</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ u.email }}</td>
+          <td class="text-muted">{{ u.phone || '—' }}</td>
+          <td><span class="badge" [ngClass]="getRoleClass(u.role)">{{ u.role }}</span></td>
+          <td><span class="badge" [ngClass]="getStatusClass(u.status)">{{ u.status }}</span></td>
+          <td class="text-muted">{{ u.createdAt | date:'mediumDate' }}</td>
+          <td class="text-muted">{{ u.updatedAt | date:'mediumDate' }}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" (click)="loadAuditLogs(u)">Logs</button>
+          </td>
+        </tr>
+        <tr *ngIf="filtered.length === 0">
+          <td colspan="9">
+            <div class="empty-state"><p>No users match the current filters.</p></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Audit Logs Sub-Table -->
+<div class="card mt-16" *ngIf="selectedUser">
+  <div class="card-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="user-avatar-circle" [class.current-avatar]="isCurrentUser(selectedUser)">
+        {{ selectedUser.name?.charAt(0)?.toUpperCase() }}
+      </div>
+      <div>
+        <span class="card-title">Audit Logs</span>
+        <div class="text-muted text-sm">{{ selectedUser.name }} · {{ selectedUser.email }}</div>
+      </div>
+    </div>
+    <button class="btn-icon" (click)="selectedUser = null">✕</button>
+  </div>
+  <div *ngIf="logsLoading" class="loading-center"><div class="spinner spinner-dark"></div></div>
+  <div *ngIf="!logsLoading" class="table-wrapper">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Action</th><th>Resource</th><th>IP Address</th><th>Details</th><th>Timestamp</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let l of auditLogs; let i = index">
+          <td class="text-muted">{{ i + 1 }}</td>
+          <td class="fw-600">{{ l.action }}</td>
+          <td><span class="badge badge-info">{{ l.resource }}</span></td>
+          <td class="text-muted">{{ l.ipAddress || '—' }}</td>
+          <td class="text-muted" style="max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ l.details || '—' }}</td>
+          <td class="text-muted">{{ l.timestamp | date:'medium' }}</td>
+        </tr>
+        <tr *ngIf="auditLogs.length === 0">
+          <td colspan="6"><div class="empty-state"><p>No audit logs found for this user.</p></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

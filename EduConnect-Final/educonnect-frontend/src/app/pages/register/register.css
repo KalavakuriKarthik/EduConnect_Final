@@ -1,0 +1,6 @@
+.auth-card { max-width: 500px; }
+
+@media (max-width: 540px) {
+  .auth-card { padding: 28px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+}

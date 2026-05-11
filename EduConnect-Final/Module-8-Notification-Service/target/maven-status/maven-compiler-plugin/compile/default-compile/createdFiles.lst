@@ -1,0 +1,17 @@
+com\educonnect\notificationservice\NotificationServiceApplication.class
+com\educonnect\notificationservice\repository\NotificationRepository.class
+com\educonnect\notificationservice\config\JwtUtil.class
+com\educonnect\notificationservice\controller\NotificationController$BulkNotificationRequest.class
+com\educonnect\notificationservice\model\Notification$NotificationStatus.class
+com\educonnect\notificationservice\model\Notification.class
+com\educonnect\notificationservice\exception\GlobalExceptionHandler.class
+com\educonnect\notificationservice\controller\NotificationController$NotificationRequest.class
+com\educonnect\notificationservice\model\Notification$NotificationCategory.class
+com\educonnect\notificationservice\controller\NotificationController$EmailRequest.class
+com\educonnect\notificationservice\config\SecurityConfig.class
+com\educonnect\notificationservice\exception\GlobalExceptionHandler$ErrorResponse.class
+com\educonnect\notificationservice\exception\ResourceNotFoundException.class
+com\educonnect\notificationservice\model\Notification$DeliveryChannel.class
+com\educonnect\notificationservice\controller\NotificationController.class
+com\educonnect\notificationservice\config\JwtAuthFilter.class
+com\educonnect\notificationservice\service\NotificationService.class

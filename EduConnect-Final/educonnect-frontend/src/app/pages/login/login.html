@@ -1,0 +1,43 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">E</div>
+      <h1>EduConnect</h1>
+      <p>Learning Management System</p>
+    </div>
+
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to your account</p>
+
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div *ngIf="loading" class="alert alert-info">
+      <div class="flex-center gap-8">
+        <div class="spinner spinner-dark"></div>
+        <span>Signing in... This may take a few moments.</span>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Email</label>
+        <input class="form-control" type="email" [(ngModel)]="email" name="email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input class="form-control" type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required />
+      </div>
+
+      <button class="btn btn-primary btn-full" type="submit" [disabled]="loading">
+        <span *ngIf="loading" class="spinner"></span>
+        <span>{{ loading ? 'Signing in...' : 'Sign In' }}</span>
+      </button>
+    </form>
+
+    <div class="divider">or</div>
+
+    <p style="text-align:center; font-size:13px; color:var(--text-muted)">
+      Don't have an account? <a routerLink="/register">Register</a>
+    </p>
+  </div>
+</div>

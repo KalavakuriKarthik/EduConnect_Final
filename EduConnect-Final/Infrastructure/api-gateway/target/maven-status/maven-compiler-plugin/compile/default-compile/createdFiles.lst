@@ -1,0 +1,5 @@
+com\educonnect\apigateway\config\AuthenticationFilter$Config.class
+com\educonnect\apigateway\config\JwtUtil.class
+com\educonnect\apigateway\ApiGatewayApplication.class
+com\educonnect\apigateway\config\AuthenticationFilter.class
+com\educonnect\apigateway\config\GatewayConfig.class

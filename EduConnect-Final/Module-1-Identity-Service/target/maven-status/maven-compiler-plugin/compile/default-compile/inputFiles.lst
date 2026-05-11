@@ -1,0 +1,16 @@
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\config\SecurityConfig.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\controller\AuthController.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\controller\UserController.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\exception\DuplicateResourceException.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\exception\GlobalExceptionHandler.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\exception\ResourceNotFoundException.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\IdentityServiceApplication.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\model\AuditLog.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\model\User.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\repository\AuditLogRepository.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\repository\UserRepository.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\security\JwtAuthenticationFilter.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\security\JwtUtil.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\service\AuthService.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\service\CustomUserDetailsService.java
+C:\Users\2478359\Downloads\EduConnect-Project-All-Modules\EduConnect-Final\Module-1-Identity-Service\src\main\java\com\educonnect\identityservice\service\UserService.java

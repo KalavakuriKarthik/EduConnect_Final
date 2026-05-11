@@ -1,0 +1,77 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">E</div>
+      <h1>EduConnect</h1>
+      <p>Digital Education Governance System</p>
+    </div>
+
+    <h2>Create Account</h2>
+    <p class="subtitle">Fill in the details to register</p>
+
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input class="form-control" type="text" [(ngModel)]="name" name="name" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input class="form-control" type="text" [(ngModel)]="phone" name="phone" placeholder="+1234567890" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email *</label>
+        <input class="form-control" type="email" [(ngModel)]="email" name="email" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label>Password *</label>
+        <input class="form-control" type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required />
+      </div>
+
+      <div class="form-group">
+        <label>Role *</label>
+        <select class="form-control" [(ngModel)]="role" name="role">
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+      </div>
+
+      <!-- Extra fields for STUDENT -->
+      <ng-container *ngIf="role === 'STUDENT'">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth *</label>
+            <input class="form-control" type="date" [(ngModel)]="dob" name="dob" />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select class="form-control" [(ngModel)]="gender" name="gender">
+              <option value="MALE">Male</option>
+              <option value="FEMALE">Female</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input class="form-control" [(ngModel)]="address" name="address" placeholder="Your address" />
+        </div>
+      </ng-container>
+
+      <button class="btn btn-primary btn-full mt-8" type="submit" [disabled]="loading">
+        <span *ngIf="loading" class="spinner"></span>
+        <span>{{ loading ? 'Creating Account...' : 'Create Account' }}</span>
+      </button>
+    </form>
+
+    <div class="divider">or</div>
+    <p style="text-align:center; font-size:13px; color:var(--text-muted)">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>

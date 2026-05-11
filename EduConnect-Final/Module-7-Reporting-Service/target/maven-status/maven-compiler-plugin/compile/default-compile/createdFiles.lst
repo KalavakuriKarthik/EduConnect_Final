@@ -1,0 +1,15 @@
+com\educonnect\reportingservice\model\Report.class
+com\educonnect\reportingservice\exception\ResourceNotFoundException.class
+com\educonnect\reportingservice\controller\ReportController$UpdateReportRequest.class
+com\educonnect\reportingservice\ReportingServiceApplication.class
+com\educonnect\reportingservice\config\JwtAuthFilter.class
+com\educonnect\reportingservice\model\Report$ReportScope.class
+com\educonnect\reportingservice\exception\GlobalExceptionHandler.class
+com\educonnect\reportingservice\controller\ReportController$ReportRequest.class
+com\educonnect\reportingservice\config\SecurityConfig.class
+com\educonnect\reportingservice\exception\GlobalExceptionHandler$ErrorResponse.class
+com\educonnect\reportingservice\model\Report$ReportStatus.class
+com\educonnect\reportingservice\service\ReportingService.class
+com\educonnect\reportingservice\controller\ReportController.class
+com\educonnect\reportingservice\repository\ReportRepository.class
+com\educonnect\reportingservice\config\JwtUtil.class
